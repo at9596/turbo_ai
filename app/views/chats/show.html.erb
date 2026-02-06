@@ -1,0 +1,7 @@
+<%= turbo_stream_from @chat %>
+
+<div id="messages_list">
+  <%= render @chat.messages %>
+</div>
+
+<%= render "messages/form", chat: @chat %>

@@ -1,0 +1,9 @@
+<div id="<%= dom_id message %>" <%= message.role %>">
+  <p><%= message.content %></p>
+  
+  <% if message.audio_key.present? %>
+    <audio autoplay class="hidden">
+      <source src="/audios/<%= message.audio_key %>" type="audio/mpeg">
+    </audio>
+  <% end %>
+</div>

@@ -1,0 +1,18 @@
+<%= form_with(model: [chat, Message.new], 
+              data: { controller: "audio-recorder" }, 
+              class: "flex items-center gap-2") do |f| %>
+  
+  <%# Hidden field to store the recorded audio %>
+  <%= f.file_field :audio_file, class: "hidden", data: { audio_recorder_target: "audioBlob" } %>
+
+  <button type="button" data-action="audio-recorder#start" data-audio-recorder-target="startBtn" class="bg-red-500 text-white p-2 rounded-full">
+    🎤 Record
+  </button>
+
+  <button type="button" data-action="audio-recorder#stop" data-audio-recorder-target="stopBtn" class="bg-black text-white p-2 rounded-full hidden">
+    ⏹️ Stop
+  </button>
+
+  <%= f.text_field :content, placeholder: "Or type here...", class: "flex-1 rounded border-gray-300" %>
+  <%= f.submit "Send", class: "btn-primary" %>
+<% end %>

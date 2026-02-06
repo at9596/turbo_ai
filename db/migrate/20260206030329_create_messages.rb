@@ -1,0 +1,12 @@
+class CreateMessages < ActiveRecord::Migration[8.1]
+  def change
+    create_table :messages do |t|
+      t.references :chat, null: false, foreign_key: true
+      t.string :role
+      t.text :content
+      t.string :audio_key
+
+      t.timestamps
+    end
+  end
+end
